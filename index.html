@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Icônes : Lucide (https://lucide.dev), licence ISC -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Communication de crise : qui parle, que dire, dans quel ordre. Le guide animé</title>
+<meta name="description" content="Guide animé de la communication de crise pour les collectivités : direction des opérations de secours, PCS, DICRIM, alerte, FR-Alert, générateur de premier message, cyberattaque.">
+<meta name="theme-color" content="#14213d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://shamsetdean.github.io/communication-crise/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://shamsetdean.github.io/communication-crise/">
+<meta property="og:title" content="Communication de crise : qui parle, que dire, dans quel ordre. Le guide animé">
+<meta property="og:description" content="Inondation, feu, accident industriel, cyberattaque : qui parle, que dire, dans quel ordre. Avec un générateur de premier message.">
+<meta property="og:image" content="https://shamsetdean.github.io/communication-crise/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Communication de crise, guide animé, avec un panneau d'alerte doré">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Communication de crise : qui parle, que dire, dans quel ordre. Le guide animé">
+<meta name="twitter:description" content="Inondation, feu, accident industriel, cyberattaque : qui parle, que dire, dans quel ordre. Avec un générateur de premier message.">
+<meta name="twitter:image" content="https://shamsetdean.github.io/communication-crise/og-image.png">
+<style>
+  :root{
+    --ink:#14213d; --paper:#fbf8f1; --accent:#e4572e; --teal:#1b998b;
+    --gold:#f3a712; --soft:#e9e4d8; --muted:#5b6478; --white:#ffffff;
+    --navh:52px; --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2}
+  a{color:var(--teal)}
+  img,svg{display:block}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  svg.ico{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  section[id],footer[id]{scroll-margin-top:calc(var(--navh) + 8px)}
+
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+  .right button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--gold);color:var(--ink);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;transition:top .2s}
+  .skip:focus{top:12px}
+  .hint-kbd{font-size:.82rem;color:var(--muted);margin-top:10px}
+  #progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--accent),var(--gold),var(--teal));z-index:60}
+
+  /* Navigation */
+  nav{position:sticky;top:0;height:var(--navh);background:rgba(251,248,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--soft);z-index:50}
+  nav .wrap{height:100%;display:flex;align-items:center;gap:20px;overflow-x:auto;white-space:nowrap;font-size:.88rem;scrollbar-width:none}
+  nav .wrap::-webkit-scrollbar{display:none}
+  nav a{text-decoration:none;color:var(--muted);font-weight:600;position:relative;padding:4px 0}
+  nav a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--accent);transition:width .3s}
+  nav a:hover,nav a.active{color:var(--ink)}
+  nav a.active::after,nav a:hover::after{width:100%}
+
+  /* Hero */
+  header.hero{min-height:92vh;display:flex;flex-wrap:wrap;align-content:center;align-items:center;position:relative;overflow:hidden;background:var(--ink);color:var(--paper);padding:80px 0}
+  .hero .wrap{position:relative;z-index:2;flex:1 1 100%;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;width:100%}
+  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .shield-box{display:none}}
+  .tag{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:4px 14px;border-radius:999px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+  .hero h1{font-size:clamp(2.3rem,5.4vw,4.3rem);margin:20px 0 16px}
+  .hero h1 .typed{color:var(--gold);border-right:3px solid var(--gold);padding-right:4px;animation:caret 1s step-end infinite}
+  @keyframes caret{50%{border-color:transparent}}
+  .hero p{max-width:560px;font-size:1.12rem;opacity:.9}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--white);padding:14px 24px;border-radius:12px;text-decoration:none;font-weight:700;border:none;cursor:pointer;font:inherit;font-weight:700;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(228,87,46,.35)}
+  .hero .btn{margin-top:30px}
+  .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+  @keyframes rip{to{transform:scale(4);opacity:0}}
+  .brand{position:absolute;top:22px;left:max(24px,calc((100% - 1080px) / 2 + 24px));z-index:3;display:flex;align-items:center;gap:10px;color:var(--paper);text-decoration:none;opacity:0;animation:slidein .5s .1s ease forwards}
+  .brand-mark{width:38px;height:38px;transition:transform .4s}
+  .brand:hover .brand-mark{transform:rotate(-6deg) scale(1.06)}
+  .brand span{display:flex;flex-direction:column;line-height:1.05}
+  .brand b{font-family:Georgia,serif;font-size:1.15rem;letter-spacing:.02em}
+  .brand small{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+  @media(max-width:860px){.brand{position:relative;top:auto;left:auto;margin:0 24px 18px}}
+  .socials{position:absolute;top:24px;right:max(24px,calc((100% - 1080px) / 2 + 24px));z-index:3;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;max-width:calc(100% - 48px)}
+  .socials a{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;color:var(--paper);text-decoration:none;border:1px solid rgba(251,248,241,.22);padding:6px 12px;border-radius:999px;opacity:0;animation:slidein .5s ease forwards;transition:background .25s,border-color .25s,transform .25s,color .25s}
+  .socials a svg.ico{width:14px;height:14px;transition:transform .4s}
+  .socials a:hover{background:var(--gold);border-color:var(--gold);color:var(--ink);transform:translateY(-2px)}
+  .socials a:hover svg.ico{transform:scale(1.2) rotate(-8deg)}
+  .socials a:nth-of-type(1){animation-delay:.2s}.socials a:nth-of-type(2){animation-delay:.3s}.socials a:nth-of-type(3){animation-delay:.4s}.socials a:nth-of-type(4){animation-delay:.5s}.socials a:nth-of-type(5){animation-delay:.6s}
+  @keyframes slidein{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+  @media(max-width:860px){.socials{position:relative;top:auto;right:auto;justify-content:flex-start;padding:0 24px;margin-bottom:24px;max-width:none}}
+  .bits{position:absolute;inset:0;z-index:1;pointer-events:none}
+  .bit{position:absolute;top:-40px;font-family:"Courier New",monospace;color:var(--teal);opacity:.3;animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(110vh)}}
+  .shield-box{display:flex;justify-content:center}
+  .shield{width:100%;max-width:320px;animation:float 5s ease-in-out infinite}
+  .shield .draw{stroke-dasharray:700;stroke-dashoffset:700;animation:draw 2.4s .3s ease forwards}
+  .shield .lock{transform-origin:100px 125px;animation:pop .6s 2.2s both cubic-bezier(.3,1.6,.6,1)}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  .scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;width:26px;height:42px;border:2px solid rgba(251,248,241,.5);border-radius:14px}
+  .scroll-hint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:wheel 1.6s infinite}
+  @keyframes wheel{to{transform:translateY(14px);opacity:0}}
+
+  /* Sections */
+  section{padding:96px 0;border-bottom:1px solid var(--soft);position:relative}
+  section:nth-of-type(even){background:#f5f1e6}
+  .kicker{color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+  section h2{font-size:clamp(1.8rem,3.8vw,2.7rem);margin:8px 0 16px}
+  .lead{font-size:1.08rem;color:var(--muted);max-width:740px}
+  .ref{display:inline-block;margin-top:8px;font-size:.78rem;background:var(--soft);padding:2px 9px;border-radius:6px;color:var(--ink)}
+  .grid{display:grid;gap:18px;margin-top:36px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:860px){.g3{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.g3,.g2{grid-template-columns:1fr}section{padding:70px 0}}
+
+  /* Apparition échelonnée */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+  .reveal.on{opacity:1;transform:none}
+
+  /* Frise */
+  .tl{background:var(--white);border-radius:var(--radius);padding:24px;border-top:6px solid var(--c,var(--teal));box-shadow:0 6px 20px rgba(20,33,61,.07);height:100%}
+  .tl .yr{font-family:Georgia,serif;font-size:2.2rem;color:var(--c,var(--teal));line-height:1}
+  .tl b{display:block;margin:10px 0 6px}
+
+  /* Inclinaison au survol */
+  .tilt{transition:transform .2s ease;transform-style:preserve-3d;will-change:transform}
+
+  /* Détecteur */
+  .chip{background:var(--white);border:2px solid var(--soft);border-radius:14px;padding:18px;cursor:pointer;font-weight:600;transition:border-color .25s,background .25s,transform .25s;user-select:none;height:100%}
+  .chip .who{display:inline-block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:6px;display:block}
+  .chip:hover{transform:translateY(-3px);border-color:var(--ink)}
+  .chip .ans{display:block;font-weight:400;font-size:.9rem;margin-top:0;max-height:0;opacity:0;overflow:hidden;transition:all .4s}
+  .chip.open .ans{max-height:160px;opacity:1;margin-top:10px}
+  .chip.yes.open{border-color:var(--teal);background:#e8f6f4}
+  .chip.no.open{border-color:var(--gold);background:#fdf3de}
+  .chip.open{animation:shake .4s}
+  @keyframes shake{25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
+
+  /* Cartes retournables : hauteur commune, pas de débordement */
+  .flip{perspective:1000px;cursor:pointer;min-height:240px}
+  .flip-in{display:grid;height:100%;transition:transform .7s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+  .flip.turned .flip-in{transform:rotateY(180deg)}
+  .face{grid-area:1/1;border-radius:var(--radius);padding:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center}
+  .front{background:var(--ink);color:var(--paper)}
+  .front .num{font-family:Georgia,serif;font-size:2.6rem;color:var(--gold);line-height:1}
+  .front h3{font-size:1.25rem;margin-top:10px}
+  .front small{opacity:.6;margin-top:12px;display:flex;align-items:center;gap:6px}
+  .back{background:var(--teal);color:var(--white);transform:rotateY(180deg);font-size:.95rem}
+
+  /* Check-list */
+  .check{display:grid;gap:12px;margin-top:34px}
+  .item{display:flex;gap:16px;align-items:flex-start;background:var(--white);border-radius:14px;padding:18px 20px;cursor:pointer;border:2px solid transparent;transition:border-color .25s,transform .25s}
+  .item:hover{border-color:var(--soft);transform:translateX(6px)}
+  .box{width:30px;height:30px;margin-top:2px;border:2.5px solid var(--ink);border-radius:8px;flex:none;display:grid;place-items:center;transition:all .25s}
+  .box svg{width:18px;height:18px;stroke:var(--white);stroke-width:3;fill:none;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .35s .1s}
+  .item.done .box{background:var(--teal);border-color:var(--teal);transform:scale(1.1)}
+  .item.done .box svg{stroke-dashoffset:0}
+  .item.done h3{text-decoration:line-through;text-decoration-color:var(--teal)}
+  .item h3{font-family:inherit;font-size:1.04rem}
+  .item p{font-size:.92rem;color:var(--muted)}
+  .meter{margin-top:24px;background:var(--soft);border-radius:999px;height:16px;overflow:hidden}
+  .meter div{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .5s;background-size:200% 100%;animation:shine 3s linear infinite}
+  @keyframes shine{to{background-position:-200% 0}}
+  .meter-label{font-weight:700;margin-top:8px}
+
+  /* Cartes génériques */
+  .card{background:var(--white);border-radius:var(--radius);padding:26px;box-shadow:0 6px 20px rgba(20,33,61,.07);height:100%}
+  .card h3{display:flex;gap:12px;align-items:center;margin-bottom:14px;font-size:1.2rem}
+  .card h3 .ico{color:var(--accent)}
+  .list{list-style:none}
+  .list li{padding:9px 0 9px 26px;position:relative;border-bottom:1px dashed var(--soft)}
+  .list li:last-child{border:none}
+  .list li::before{content:"";position:absolute;left:4px;top:1.05em;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+
+  /* Orbite DPO */
+  .orbit-zone{display:flex;align-items:center;justify-content:center;height:100%;padding:40px 0;overflow:hidden}
+  .orbit{position:relative;width:min(calc(100% - 100px),320px);aspect-ratio:1}
+  .orbit .track{position:absolute;inset:12%;border:2px dashed rgba(20,33,61,.18);border-radius:50%}
+  .orbit .core{position:absolute;inset:33%;border-radius:50%;background:var(--accent);color:var(--white);display:grid;place-items:center;font-family:Georgia,serif;font-size:1.5rem;font-weight:700;animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(228,87,46,.4)}100%{box-shadow:0 0 0 26px rgba(228,87,46,0)}}
+  .ring{position:absolute;inset:0;animation:spin 32s linear infinite}
+  .sat{position:absolute;width:0;height:0;animation:spin 32s linear infinite reverse}
+  .sat span{position:absolute;transform:translate(-50%,-50%);background:var(--ink);color:var(--paper);font-size:.76rem;font-weight:600;padding:6px 10px;border-radius:10px;white-space:nowrap}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .types .type{background:var(--soft);border-radius:14px;padding:18px;height:100%}
+  .type b{display:block;color:var(--accent);margin-bottom:4px}
+  .warn{margin-top:22px;background:#fdf3de;border-left:6px solid var(--gold);padding:18px 20px;border-radius:10px}
+
+  /* Parcours pour devenir DPO */
+  .path{position:relative;margin-top:40px;padding-left:56px}
+  .path .line{position:absolute;left:21px;top:10px;bottom:10px;width:4px;background:var(--soft);border-radius:2px;overflow:hidden}
+  .path .line i{position:absolute;left:0;top:0;width:100%;height:0;background:linear-gradient(var(--teal),var(--gold),var(--accent));transition:height .2s linear}
+  .step{position:relative;background:var(--white);border-radius:var(--radius);padding:22px 24px;margin-bottom:18px;box-shadow:0 6px 20px rgba(20,33,61,.06)}
+  .step:last-child{margin-bottom:0}
+  .step .dot{position:absolute;left:-48px;top:20px;width:34px;height:34px;border-radius:50%;background:var(--white);border:3px solid var(--soft);display:grid;place-items:center;font-weight:800;font-size:.9rem;transition:all .4s}
+  .step.lit .dot{background:var(--teal);border-color:var(--teal);color:var(--white);transform:scale(1.12)}
+  .step h3{font-size:1.15rem;margin-bottom:6px}
+  .bars{display:grid;gap:10px;margin-top:14px}
+  .bar{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;font-size:.9rem}
+  @media(max-width:520px){.bar{grid-template-columns:100px 1fr 44px}}
+  .bar .track2{height:14px;background:var(--soft);border-radius:999px;overflow:hidden}
+  .bar .fill{height:100%;width:0;border-radius:999px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+  .bar b{text-align:right}
+
+  /* Jeu peut / ne peut pas */
+  .game{margin-top:34px;background:var(--white);border-radius:22px;padding:30px;box-shadow:0 10px 30px rgba(20,33,61,.08)}
+  .game-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-weight:600;font-size:.9rem}
+  .stmt{font-family:Georgia,serif;font-size:1.35rem;margin:20px 0;min-height:3.4em;display:flex;align-items:center;transition:opacity .25s,transform .25s}
+  .stmt.out{opacity:0;transform:translateX(-30px)}
+  .game-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .gbtn{border:none;border-radius:12px;padding:16px;font:inherit;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s}
+  .gbtn:hover:not([disabled]){transform:translateY(-2px)}
+  .gbtn[disabled]{opacity:.55;cursor:default}
+  .gbtn.can{background:#e8f6f4;color:#0f6b61}
+  .gbtn.cannot{background:#fde8e2;color:#a23a1b}
+  .gfeed{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--soft);display:none}
+  .gfeed.show{display:block;animation:fadeup .35s}
+  @keyframes fadeup{from{opacity:0;transform:translateY(8px)}}
+  .piles{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+  @media(max-width:640px){.piles,.game-btns{grid-template-columns:1fr}}
+  .pile{border-radius:14px;padding:16px;min-height:80px}
+  .pile h4{font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+  .pile.can{background:#e8f6f4} .pile.cannot{background:#fde8e2}
+  .pile div{font-size:.86rem;padding:6px 0;border-bottom:1px dashed rgba(20,33,61,.12);animation:fadeup .4s}
+
+  /* Droits */
+  .rights{margin-top:30px;display:grid;gap:10px}
+  .right{background:var(--white);border-radius:14px;overflow:hidden;border:2px solid transparent;transition:border-color .3s}
+  .right.open{border-color:var(--teal)}
+  .right button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;box-sizing:border-box;padding:18px 22px;font-weight:700}
+  .right .plus{transition:transform .3s;font-size:1.5rem;line-height:1;color:var(--accent)}
+  .right.open .plus{transform:rotate(45deg)}
+  .right .body{max-height:0;overflow:hidden;transition:max-height .4s,padding .4s;padding:0 22px;color:var(--muted)}
+  .right.open .body{max-height:240px;padding-bottom:18px}
+  .delay{display:flex;align-items:center;gap:10px;margin-top:26px;flex-wrap:wrap}
+  .delay .pill{background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;font-weight:700}
+  .delay .pill.alt{background:var(--gold);color:var(--ink)}
+
+  /* Chrono 72 h */
+  .alarm{margin-top:34px;background:var(--ink);color:var(--paper);border-radius:22px;padding:34px;display:grid;grid-template-columns:200px 1fr;gap:36px;align-items:center}
+  @media(max-width:720px){.alarm{grid-template-columns:1fr;text-align:center}.alarm .steps3{text-align:left}}
+  .clock{width:190px;height:190px;margin:0 auto;position:relative}
+  .clock svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .clock .val{position:absolute;inset:0;display:grid;place-items:center;font-family:Georgia,serif;font-size:2.3rem;color:var(--gold)}
+  .alarm.ringing .clock{animation:shake .3s 3}
+  .steps3{display:grid;gap:10px;margin:16px 0}
+  .steps3 div{background:rgba(255,255,255,.08);padding:12px 14px;border-radius:10px}
+  .alarm .ref{background:rgba(255,255,255,.12);color:inherit}
+
+  /* Sanctions */
+  .lvl{border-radius:var(--radius);padding:24px;color:var(--white);height:100%}
+  .lvl .big{font-family:Georgia,serif;font-size:2.1rem;display:block;line-height:1.1;margin-bottom:8px}
+  .counter{font-variant-numeric:tabular-nums}
+
+  /* Quiz */
+  .quiz{margin-top:30px;background:var(--white);border-radius:22px;padding:32px;box-shadow:0 10px 30px rgba(20,33,61,.08);position:relative;overflow:hidden}
+  .q-head{display:flex;justify-content:space-between;color:var(--muted);font-weight:600;font-size:.9rem}
+  .q-bar{height:6px;background:var(--soft);border-radius:999px;margin-top:10px;overflow:hidden}
+  .q-bar i{display:block;height:100%;background:var(--accent);transition:width .4s}
+  .q-text{font-family:Georgia,serif;font-size:1.4rem;margin:18px 0 20px}
+  .opts{display:grid;gap:10px}
+  .opt{text-align:left;background:var(--paper);border:2px solid var(--soft);border-radius:12px;padding:14px 16px;font:inherit;cursor:pointer;transition:border-color .2s,transform .2s}
+  .opt:hover:not([disabled]){border-color:var(--ink);transform:translateX(4px)}
+  .opt.good{background:#e8f6f4;border-color:var(--teal)}
+  .opt.bad{background:#fde8e2;border-color:var(--accent);animation:shake .3s 2}
+  .explain{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--soft);display:none}
+  .explain.show{display:block;animation:fadeup .35s}
+  .quiz .btn{margin-top:18px}
+  .score{text-align:center}
+  .score .big{font-family:Georgia,serif;font-size:4rem;color:var(--accent)}
+  .confetti{position:absolute;top:-12px;width:9px;height:14px;animation:drop 2.6s ease-in forwards;pointer-events:none}
+  @keyframes drop{to{transform:translateY(520px) rotate(720deg);opacity:0}}
+
+  /* Pied de page */
+  footer{background:var(--ink);color:var(--paper);padding:80px 0 40px}
+  footer h2{font-size:1.9rem;margin-bottom:20px}
+  footer ol{padding-left:22px;display:grid;gap:10px;font-size:.9rem}
+  footer a{color:var(--gold);word-break:break-all}
+  .legal{margin-top:50px;padding-top:18px;border-top:1px solid rgba(251,248,241,.12);font-size:.78rem;opacity:.65;transition:opacity .3s}
+  .legal:hover,.legal[open]{opacity:.9}
+  .legal summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem}
+  .legal summary::-webkit-details-marker{display:none}
+  .legal summary::after{content:"+";font-size:1rem;line-height:1;transition:transform .3s}
+  .legal[open] summary::after{transform:rotate(45deg)}
+  .legal-body{margin-top:12px;display:grid;gap:8px;max-width:820px;line-height:1.55;animation:fadeup .35s}
+  .legal-body a{word-break:normal}
+  .legal-ref{opacity:.7;font-style:italic}
+  .bottom{margin-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.82rem;opacity:.7}
+  #toTop{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--white);border:none;cursor:pointer;display:grid;place-items:center;opacity:0;transform:translateY(20px);transition:all .3s;z-index:55}
+  #toTop.show{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    .shield .draw{stroke-dashoffset:0}
+  }
+
+  .hero-ico .draw{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 2.4s .3s ease forwards}
+  .hero-ico .pop{transform-box:fill-box;transform-origin:center;animation:pop .6s 1.8s both cubic-bezier(.3,1.6,.6,1)}
+  .hero-ico .float2{animation:float 3s ease-in-out infinite}
+
+  .hero-ico .screen{animation:screen 2.4s ease-in-out infinite}
+  @keyframes screen{0%,100%{opacity:.55}50%{opacity:1}}
+  .who{margin-top:30px;background:var(--white);border-radius:22px;padding:30px;box-shadow:0 10px 30px rgba(20,33,61,.08)}
+  .who-row label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.9rem}
+  .who-row select{font:inherit;padding:12px 14px;border-radius:10px;border:2px solid var(--soft);background:var(--paper);max-width:100%}
+  .days{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+  .days span{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-weight:700;background:var(--soft);color:var(--ink);transition:background .4s,color .4s,transform .4s}
+  .days span.home{background:var(--teal);color:#fff;transform:translateY(-4px)}
+  .days span.flex{background:var(--gold);color:var(--ink);transform:translateY(-4px)}
+  .who-out{margin-top:20px;padding:18px 20px;border-radius:14px;font-size:1.02rem;animation:fadeup .35s;background:#e8f6f4;border-left:6px solid var(--teal)}
+  .who-out b{display:block;font-family:Georgia,serif;font-size:1.3rem;margin-bottom:6px}
+  .legend{font-size:.85rem;color:var(--muted);margin-top:8px}
+  @media (prefers-reduced-motion:reduce){.hero-ico .screen{animation:none}.days span{transition:none}}
+
+  .g2grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:720px){.g2grid{grid-template-columns:1fr}}
+  .who-row input{font:inherit;padding:12px 14px;border-radius:10px;border:2px solid var(--soft);background:var(--paper);max-width:100%;width:100%}
+  .who-row select{width:100%}
+  .tool-t{font-size:1.2rem;margin-bottom:14px}
+  .who-out .badge{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:8px;background:var(--teal);color:#fff}
+  .who-out.non{background:#fde8e2;border-left-color:var(--accent)}
+  .who-out.non .badge{background:var(--accent)}
+  .who-out.cond{background:#fdf3de;border-left-color:var(--gold)}
+  .who-out.cond .badge{background:var(--gold);color:var(--ink)}
+  .who-out .ref{display:table;margin-top:10px}
+  .msg-box{margin-top:20px;background:var(--ink);color:var(--paper);border-radius:14px;padding:20px 22px}
+  .msg-box pre{white-space:pre-wrap;word-wrap:break-word;font:500 1rem/1.6 inherit;font-family:inherit;margin:0}
+  .msg-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid rgba(251,248,241,.2);font-size:.85rem;opacity:.9}
+  .btn.small{padding:10px 18px;font-size:.9rem}
+  .item.static{cursor:default}
+  .num-b{flex:0 0 34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800}
+  .sub{font-size:1.5rem;margin:56px 0 0}
+  .card .ref{margin-top:14px}
+  .warn a{color:var(--accent);font-weight:700}
+</style>
+</head>
+<body>
+<a class="skip" href="#bases">Aller au contenu</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="bits" id="bits" aria-hidden="true"></div>
+  <a class="brand" href="#" aria-label="COMMUNICATION DE CRISE, collectivités"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fbf8f1" fill-opacity=".08" stroke="rgba(251,248,241,.25)"/><path d="M32 9 L57 52 H7 Z" fill="none" stroke="#f3a712" stroke-width="3.2" stroke-linejoin="round"/><path d="M32 24 V38" stroke="#f3a712" stroke-width="3.6" stroke-linecap="round"/><circle cx="32" cy="45" r="2.6" fill="#1b998b"/></svg><span><b>COMMUNICATION DE CRISE</b><small>Collectivités</small></span></a>
+  <div class="socials" aria-label="Réseaux sociaux">
+    <a href="https://www.linkedin.com/in/shamsguettaf/" target="_blank" rel="noopener" aria-label="LinkedIn (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12h.01" />
+  <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+  <path d="M22 13a18.15 18.15 0 0 1-20 0" />
+  <rect width="20" height="14" x="2" y="6" rx="2" /></svg>LinkedIn</a>
+    <a href="https://github.com/shamsetdean" target="_blank" rel="noopener" aria-label="GitHub (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg>GitHub</a>
+    <a href="https://x.com/shamsetdean" target="_blank" rel="noopener" aria-label="X (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" />
+  <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8" /></svg>X</a>
+    <a href="https://www.instagram.com/shamsetdean" target="_blank" rel="noopener" aria-label="Instagram (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" />
+  <circle cx="12" cy="13" r="3" /></svg>Instagram</a>
+    <a href="https://www.facebook.com/shamsetdean" target="_blank" rel="noopener" aria-label="Facebook (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0" />
+  <circle cx="10" cy="8" r="5" />
+  <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" /></svg>Facebook</a>
+  </div>
+  <div class="wrap">
+    <div>
+      <span class="tag">Guide animé pour les collectivités territoriales</span>
+      <h1><span class="sr-only">Communication de crise : qui parle, que dire et dans quel ordre, expliqué simplement</span><span aria-hidden="true">Communication de crise,<br><span class="typed" id="typed"></span></span></h1>
+      <p>Inondation, feu, accident industriel ou cyberattaque : qui prend la parole, ce qu'il faut dire en premier, et ce qu'il ne faut surtout pas dire. Chaque point renvoie aux textes officiels.</p>
+      <a class="btn" href="#bases">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        Commencer la visite
+      </a>
+    </div>
+    <div class="shield-box" aria-hidden="true"><svg class="shield hero-ico" viewBox="0 0 64 64"><g transform="translate(1 1)"><path class="draw" d="M31 6 L58 53 H4 Z" fill="#183a52" stroke="#f3a712" stroke-width="2" stroke-linejoin="round"/><g class="pop"><rect x="28.5" y="21" width="5" height="18" rx="2.5" fill="#f3a712"/></g><circle class="screen" cx="31" cy="45.5" r="3" fill="#1b998b"/><path class="draw" d="M8 20 a26 26 0 0 0 -4 10 M54 20 a26 26 0 0 1 4 10 M2 14 a34 34 0 0 0 -2 6 M60 14 a34 34 0 0 1 2 6" stroke="#1b998b" stroke-width="2" stroke-linecap="round" fill="none"/></g></svg></div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"></div>
+</header>
+
+<nav><div class="wrap"><a href="#bases">Qui dirige</a><a href="#main">Qui a la main</a><a href="#pcs">PCS et DICRIM</a><a href="#alerte">Alerter</a><a href="#generateur">Premier message</a><a href="#cyber">Cyberattaque</a><a href="#pieges">Pièges</a><a href="#jeu">Conforme ou pas</a><a href="#quiz">Quiz</a><a href="#sources">Sources</a><a href="#mentions">Mentions légales</a></div></nav>
+
+<section id="bases"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 1</span>
+    <h2>Qui dirige, qui parle ?</h2>
+    <p class="lead">En crise, la première question n'est pas « que dire ? » mais « qui a la main ? ». Celui qui dirige les secours fixe aussi le cadre de la parole publique. Tout le reste en découle.</p>
+  </div>
+  <div class="grid g3">
+    <div class="tl reveal tilt" style="--c:var(--teal)"><div class="yr">Le maire</div><b>Directeur des opérations de secours</b><p>Au titre de ses pouvoirs de police, le maire dirige les opérations de secours sur le territoire de sa commune. En son absence, ses adjoints prennent le relais dans l'ordre du tableau.</p><span class="ref">CSI, art. L742-1 ; CGCT, art. L2212-2 et L2122-17</span></div>
+    <div class="tl reveal tilt" style="--c:var(--gold);--d:.12s"><div class="yr">Le préfet</div><b>Quand la crise dépasse la commune</b><p>Si l'événement touche plusieurs communes ou dépasse les moyens communaux, le préfet prend la direction des opérations. Il en informe alors les maires des communes concernées.</p><span class="ref">CSI, art. L742-1 et L742-2</span></div>
+    <div class="tl reveal tilt" style="--c:var(--accent);--d:.24s"><div class="yr">Le COS</div><b>Le commandant des opérations</b><p>Sous l'autorité du directeur, le commandant des opérations de secours (en général un officier de sapeurs-pompiers) met en œuvre les moyens. C'est lui qui connaît la situation sur le terrain.</p><span class="ref">CGCT, art. L1424-4</span></div>
+  </div>
+  <div class="warn reveal"><b>À retenir :</b> quand le préfet dirige, la préfecture porte les messages officiels. La commune relaie et complète avec l'information de proximité (écoles, voirie, hébergement), sans jamais contredire l'État. <span class="ref">Ministère de l'Intérieur, guide ORSEC G3 « La cellule d'information du public »</span></div>
+</div></section>
+
+<section id="main"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 2</span>
+    <h2>Qui a la main ?</h2>
+    <p class="lead">Choisissez l'événement et son étendue. L'outil indique qui dirige, qui prend la parole et avec qui se coordonner.</p>
+  </div>
+  <div class="who reveal">
+    <div class="who-row g2grid">
+      <label>L'événement
+        <select id="mainE">
+          <option value="phys">Inondation, incendie, accident, nuage toxique</option>
+          <option value="cyber">Cyberattaque contre la mairie</option>
+        </select></label>
+      <label>Son étendue
+        <select id="mainX">
+          <option value="loc">Limitée à la commune, moyens communaux suffisants</option>
+          <option value="large">Plusieurs communes, ou moyens communaux dépassés</option>
+        </select></label>
+    </div>
+    <div class="who-out" id="mainOut" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section id="pcs"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 3</span>
+    <h2>Le PCS et le DICRIM</h2>
+    <p class="lead">La communication de crise ne s'improvise pas le jour J. Elle se prépare dans deux documents que le maire établit.</p>
+  </div>
+  <div class="grid g2">
+    <div class="card reveal"><h3><svg class="ico" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg>Le plan communal de sauvegarde</h3><ul class="list">
+      <li>Obligatoire dans les communes exposées à au moins un risque majeur, depuis la loi du 25 novembre 2021 dite « Matras ».</li>
+      <li>Il organise la cellule de crise communale, dont une fonction dédiée à la communication de crise.</li>
+      <li>Il doit être tenu à jour et testé par des exercices.</li>
+    </ul><span class="ref">CSI, art. L731-3 ; ministère de l'Intérieur, trame PCS</span></div>
+    <div class="card reveal" style="--d:.1s"><h3><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l9 16H3zM12 10v4M12 17h.01"/></svg>Le DICRIM</h3><ul class="list">
+      <li>Le document d'information communal sur les risques majeurs est établi par le maire.</li>
+      <li>Il recense les risques et les consignes de sécurité, qui peuvent être affichées dans certains locaux.</li>
+      <li>Le maire le fait connaître par tout moyen, notamment en ligne, et il est consultable gratuitement en mairie.</li>
+    </ul><span class="ref">Code de l'environnement, art. L125-2 et R125-11</span></div>
+  </div>
+  <div class="warn reveal"><b>En cours :</b> le projet de loi de modernisation de la sécurité civile, présenté en septembre 2026, prévoit de rendre le PCS obligatoire dans toutes les communes. Il n'est pas adopté à ce jour : vérifiez son avancement avant de vous y référer. <span class="ref">Banque des Territoires ; AMF</span></div>
+</div></section>
+
+<section id="alerte"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 4</span>
+    <h2>Alerter la population</h2>
+    <p class="lead">Alerter, c'est prévenir d'un danger imminent. Informer, c'est expliquer ensuite. Les deux n'utilisent pas toujours les mêmes canaux.</p>
+  </div>
+  <div class="rights">
+    <div class="right reveal"><button>1. Les sirènes<span class="plus">+</span></button><div class="body">Le système d'alerte et d'information des populations s'appuie sur plus de 2 200 sirènes, déclenchées par le maire ou le préfet. Elles sont testées le premier mercredi de chaque mois. <span class="ref">Ministère de l'Intérieur, FR-Alert</span></div></div>
+    <div class="right reveal"><button>2. FR-Alert<span class="plus">+</span></button><div class="body">Une notification arrive sur tous les téléphones présents dans la zone de danger, sans inscription. La décision revient au préfet. Le maire, en tant que directeur des opérations de secours, peut lui demander de déclencher un message. <span class="ref">Ministère de l'Intérieur ; Maire-info</span></div></div>
+    <div class="right reveal"><button>3. Les moyens communaux<span class="plus">+</span></button><div class="body">Automate d'appel, véhicule avec haut-parleur, porte-à-porte, panneaux lumineux, site internet et réseaux sociaux. Le PCS doit prévoir qui fait quoi, et les circuits à suivre. <span class="ref">Ministère de l'Intérieur, trame PCS ; préfecture de l'Isère</span></div></div>
+    <div class="right reveal"><button>4. Les consignes à rappeler<span class="plus">+</span></button><div class="body">Se mettre en sécurité, s'informer, ne pas aller chercher ses enfants à l'école et ne téléphoner qu'en cas d'urgence vitale. Ces réflexes doivent figurer dans chaque premier message. <span class="ref">Ministère de l'Intérieur, signal national d'alerte</span></div></div>
+  </div>
+</div></section>
+
+<section id="generateur"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 5</span>
+    <h2>Le générateur de premier message</h2>
+    <p class="lead">Le premier message doit partir vite, être court et ne rien affirmer qui ne soit confirmé. Renseignez les champs : le texte se construit avec les consignes officielles du risque choisi.</p>
+  </div>
+  <div class="who reveal">
+    <div class="who-row g2grid">
+      <label>Événement
+        <select id="gE">
+          <option value="inon">Inondation</option>
+          <option value="feu">Feu de forêt ou de végétation</option>
+          <option value="tox">Nuage toxique, accident industriel</option>
+          <option value="cyber">Cyberattaque contre la mairie</option>
+        </select></label>
+      <label>Canal
+        <select id="gC">
+          <option value="sms">SMS ou automate d'appel (très court)</option>
+          <option value="rs">Réseaux sociaux</option>
+          <option value="web">Site internet ou affichage</option>
+        </select></label>
+      <label>Commune
+        <input type="text" id="gCom" value="" placeholder="Ex. Ferrières-en-Brie"></label>
+      <label><span id="gZoneL">Zone concernée</span>
+        <input type="text" id="gZone" value="" placeholder="Ex. quartier des Bords de Marne"></label>
+      <label>Heure du message
+        <input type="time" id="gH"></label>
+      <label>Information pratique (facultatif)
+        <input type="text" id="gPlus" value="" placeholder="Ex. accueil au gymnase municipal"></label>
+    </div>
+    <div class="msg-box">
+      <pre id="gOut" aria-live="polite"></pre>
+      <div class="msg-foot"><span id="gLen"></span><button class="btn small" id="gCopy" type="button"><svg class="ico" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copier le message</button></div>
+    </div>
+    <p class="hint-kbd">Le texte proposé est une base. Il doit être validé par le directeur des opérations de secours avant diffusion, et aligné avec la préfecture si elle a pris la direction.</p>
+  </div>
+</div></section>
+
+<section id="cyber"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 6</span>
+    <h2>Le cas de la cyberattaque</h2>
+    <p class="lead">Pas de sirène ni de pompiers : la crise est silencieuse, mais les délais sont serrés. Les premiers gestes et les premières heures comptent.</p>
+  </div>
+  <div class="check" style="margin-top:28px">
+    <div class="item static reveal"><div class="num-b">1</div><div><h3>Alerter le support informatique</h3><p>Votre service ou votre prestataire prend l'incident en compte. Les postes touchés sont déconnectés du réseau, et rien n'est réinstallé avant le dépôt de plainte.</p><span class="ref">Cybermalveillance.gouv.fr ; Sénat</span></div></div>
+    <div class="item static reveal"><div class="num-b">2</div><div><h3>Signaler à l'ANSSI</h3><p>Le CERT-FR répond 24 h sur 24. Cybermalveillance.gouv.fr oriente vers des prestataires.</p><span class="ref">Cybermalveillance.gouv.fr, fiche élus</span></div></div>
+    <div class="item static reveal"><div class="num-b">3</div><div><h3>Porter plainte avant de réinstaller</h3><p>Dans les 72 heures si la commune veut être indemnisée par une assurance « cyber ».</p><span class="ref">Code des assurances, art. L12-10-1</span></div></div>
+    <div class="item static reveal"><div class="num-b">4</div><div><h3>Notifier la CNIL</h3><p>Dans les 72 heures si des données personnelles ont pu être consultées, modifiées ou détruites.</p><span class="ref">RGPD, art. 33 ; CNIL</span></div></div>
+  </div>
+  <div class="who reveal">
+    <h3 class="tool-t">Calculer les échéances</h3>
+    <div class="who-row g2grid">
+      <label>Découverte de l'attaque
+        <input type="datetime-local" id="cyT"></label>
+    </div>
+    <div class="who-out" id="cyOut" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section id="pieges"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 7</span>
+    <h2>Les pièges à éviter</h2>
+    <p class="lead">La plupart des crises de communication naissent d'une parole de trop, pas d'une parole manquante. Retournez les cartes.</p>
+    <p class="hint-kbd">Au clavier : touche Tab pour passer d'une carte à l'autre, Entrée ou Espace pour la retourner.</p>
+  </div>
+  <div class="grid g2">
+    <div class="flip reveal"><div class="flip-in"><div class="face front"><span class="num">01</span><h3>Plusieurs voix</h3><small>Retourner la carte</small></div><div class="face back">Un porte-parole, désigné dans le PCS. Les élus et les agents relaient ses messages, ils n'en publient pas d'autres. Deux versions différentes suffisent à créer la rumeur. <span class="ref">Ministère de l'Intérieur, trame PCS</span></div></div></div>
+    <div class="flip reveal" style="--d:.08s"><div class="flip-in"><div class="face front"><span class="num">02</span><h3>Le chiffre non confirmé</h3><small>Retourner la carte</small></div><div class="face back">Nombre de victimes, de foyers touchés, durée de coupure : on ne donne un chiffre que s'il est confirmé par le directeur des opérations. Mieux vaut « nous ferons le point à 18 h » qu'un chiffre faux.</div></div></div>
+    <div class="flip reveal" style="--d:.16s"><div class="flip-in"><div class="face front"><span class="num">03</span><h3>Contredire la préfecture</h3><small>Retourner la carte</small></div><div class="face back">Quand le préfet dirige les opérations, il organise la communication de l'État, notamment avec la cellule d'information du public. La commune s'aligne et complète, elle ne publie pas de consigne différente. <span class="ref">Guide ORSEC G3</span></div></div></div>
+    <div class="flip reveal"><div class="flip-in"><div class="face front"><span class="num">04</span><h3>Le silence</h3><small>Retourner la carte</small></div><div class="face back">Sans information officielle, les réseaux sociaux remplissent le vide. Même sans nouveauté, un message daté et l'heure du prochain point rassurent et coupent court aux rumeurs.</div></div></div>
+  </div>
+  <h3 class="sub reveal">Les 30 premières minutes : la check-list</h3>
+  <div class="check" id="check">
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Faire confirmer les faits</h3><p>Nature, lieu et heure, confirmés par le commandant des opérations de secours ou le directeur des opérations.</p><span class="ref">CGCT, art. L1424-4</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Activer la cellule communication du PCS</h3><p>Porte-parole désigné, accès aux comptes officiels, numéros des médias locaux.</p><span class="ref">CSI, art. L731-3</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Prendre contact avec la préfecture</h3><p>Savoir qui dirige les opérations, et donc qui valide les messages.</p><span class="ref">CSI, art. L742-2</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Diffuser un premier message court</h3><p>Ce qui se passe, où, que faire, et l'heure du prochain point.</p><span class="ref">Ministère de l'Intérieur, consignes d'alerte</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Préparer l'accueil téléphonique</h3><p>Le standard reçoit le même texte que celui publié, pour donner une réponse identique à chaque appel.</p></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Tenir une main courante</h3><p>Chaque message diffusé, avec son heure, son canal et qui l'a validé.</p><span class="ref">Ministère de l'Intérieur, trame PCS</span></div></div>
+  </div>
+  <div class="meter"><div id="meterBar"></div></div>
+  <p class="meter-label" id="meterLabel" aria-live="polite">0 % de la check-list cochée</p>
+</div></section>
+
+<section id="jeu"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 8</span>
+    <h2>Conforme ou pas ?</h2>
+    <p class="lead">Dix situations inspirées de crises réelles. La bonne pratique est-elle respectée ?</p>
+  </div>
+  <div class="game reveal" id="game">
+    <div class="game-top"><span id="gCount">Affirmation 1 sur 10</span><span id="gScore">Bonnes réponses : 0</span></div>
+    <div class="stmt" id="gStmt" aria-live="polite"></div>
+    <div class="game-btns" role="group" aria-label="Votre réponse">
+      <button class="gbtn can" data-v="1"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Conforme</button>
+      <button class="gbtn cannot" data-v="0"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Pas conforme</button>
+    </div>
+    <div class="gfeed" id="gFeed" aria-live="polite"></div>
+    <button class="btn" id="gNext" style="display:none;margin-top:16px">Suivante</button>
+    <div class="piles">
+      <div class="pile can"><h4>Conforme</h4><div id="pileCan"></div></div>
+      <div class="pile cannot"><h4>Pas conforme</h4><div id="pileCannot"></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 9</span>
+    <h2>Le quiz final</h2>
+    <p class="lead">Huit questions pour être prêt le jour où le téléphone sonne.</p>
+  </div>
+  <div class="quiz reveal" id="quizBox" aria-live="polite"></div>
+</div></section>
+
+<footer id="sources"><div class="wrap">
+  <h2>Sources</h2>
+  <ol>
+    <li>Code de la sécurité intérieure, articles L742-1 et L742-2 (direction des opérations de secours), Légifrance : <a href="https://www.legifrance.gouv.fr/codes/id/LEGISCTA000025507112/" target="_blank" rel="noopener">https://www.legifrance.gouv.fr/codes/id/LEGISCTA000025507112/</a></li>
+    <li>Code de la sécurité intérieure, Légifrance (article L731-3, plan communal de sauvegarde) : <a href="https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000025503132" target="_blank" rel="noopener">https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000025503132</a></li>
+    <li>Code général des collectivités territoriales, Légifrance (articles L1424-4, L2122-17 et L2212-2) : <a href="https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070633" target="_blank" rel="noopener">https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070633</a></li>
+    <li>Code de l'environnement, Légifrance (articles L125-2 et R125-11, DICRIM) : <a href="https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074220" target="_blank" rel="noopener">https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074220</a></li>
+    <li>Ministère de l'Intérieur, « Comment réagir au signal national d'alerte » : <a href="https://www.interieur.gouv.fr/fr/Alerte/Alerte-ORSEC/Comment-reagir-au-signal-national-d-alerte" target="_blank" rel="noopener">https://www.interieur.gouv.fr/fr/Alerte/Alerte-ORSEC/Comment-reagir-au-signal-national-d-alerte</a></li>
+    <li>Ministère de l'Intérieur, « FR-Alert : être informé en temps réel pour mieux se protéger » : <a href="https://www.interieur.gouv.fr/actualites/actualites-du-ministere/fr-alert-etre-informe-en-temps-reel-pour-mieux-se-proteger" target="_blank" rel="noopener">https://www.interieur.gouv.fr/actualites/actualites-du-ministere/fr-alert-etre-informe-en-temps-reel-pour-mieux-se-proteger</a></li>
+    <li>Ministère de l'Intérieur, « Tout savoir sur le dispositif national FR-Alert » : <a href="https://www.interieur.gouv.fr/actualites/actualites-du-ministere/tout-savoir-sur-dispositif-national-fr-alert" target="_blank" rel="noopener">https://www.interieur.gouv.fr/actualites/actualites-du-ministere/tout-savoir-sur-dispositif-national-fr-alert</a></li>
+    <li>Ministère de l'Intérieur, guide ORSEC G3 « La cellule d'information du public » (2023) : <a href="https://interieur.gouv.fr/content/download/36495/275819/file/Guide%20G3-la%20CIP-m%C3%A0j%202023.pdf" target="_blank" rel="noopener">https://interieur.gouv.fr/content/download/36495/275819/file/Guide%20G3-la%20CIP-m%C3%A0j%202023.pdf</a></li>
+    <li>Ministère de l'Intérieur, trame PCS 2022 : <a href="https://mobile.interieur.gouv.fr/content/download/137306/1086037/file/trame%20PCS%202022%20modifi%C3%A9e.odt" target="_blank" rel="noopener">https://mobile.interieur.gouv.fr/content/download/137306/1086037/file/trame%20PCS%202022%20modifi%C3%A9e.odt</a></li>
+    <li>Ministère de l'Intérieur, « Lutte contre les feux de forêt : conseils de prévention » : <a href="https://www.interieur.gouv.fr/actualites/grands-dossiers/lutte-contre-feux-de-foret-conseils-prevention" target="_blank" rel="noopener">https://www.interieur.gouv.fr/actualites/grands-dossiers/lutte-contre-feux-de-foret-conseils-prevention</a></li>
+    <li>Info.gouv.fr, « Comment prévenir les feux de forêt ? » : <a href="https://www.info.gouv.fr/actualite/comment-prevenir-les-feux-de-forets" target="_blank" rel="noopener">https://www.info.gouv.fr/actualite/comment-prevenir-les-feux-de-forets</a></li>
+    <li>Service-public.fr, « Prévention incendie » : <a href="https://www.service-public.gouv.fr/particuliers/actualites/A15819" target="_blank" rel="noopener">https://www.service-public.gouv.fr/particuliers/actualites/A15819</a></li>
+    <li>Météo-France, vigilance « Comment se protéger ? » : <a href="https://vigilance.meteofrance.fr/en/node/140" target="_blank" rel="noopener">https://vigilance.meteofrance.fr/en/node/140</a></li>
+    <li>Ministère de la Transition écologique, « Guide des bonnes pratiques de résilience territoriale » : <a href="https://www.ecologie.gouv.fr/sites/default/files/documents/Guide%20des%20bonnes%20pratiques%20de%20resilience%20territoriale.pdf" target="_blank" rel="noopener">https://www.ecologie.gouv.fr/sites/default/files/documents/Guide%20des%20bonnes%20pratiques%20de%20resilience%20territoriale.pdf</a></li>
+    <li>Préfecture de l'Isère, « Fiches pratiques : le maire et la sécurité » (2023) : <a href="https://www.isere.gouv.fr/contenu/telechargement/70222/558357/file/Fiches%20pratiques%20-%20Le%20Maire%20et%20la%20s%C3%A9curit%C3%A9%20(2023).pdf" target="_blank" rel="noopener">https://www.isere.gouv.fr/contenu/telechargement/70222/558357/file/Fiches%20pratiques%20-%20Le%20Maire%20et%20la%20s%C3%A9curit%C3%A9%20(2023).pdf</a></li>
+    <li>Préfecture de l'Isère, « Rôle de la commune dans la gestion de crise » : <a href="https://www.isere.gouv.fr/contenu/telechargement/66837/536369/file/Pr%C3%A9fecture%2038%20-%20R%C3%B4le%20de%20la%20commune%20dans%20la%20gestion%20de%20crise.pdf" target="_blank" rel="noopener">https://www.isere.gouv.fr/contenu/telechargement/66837/536369/file/Pr%C3%A9fecture%2038%20-%20R%C3%B4le%20de%20la%20commune%20dans%20la%20gestion%20de%20crise.pdf</a></li>
+    <li>Préfecture du Tarn-et-Garonne, « Fiche d'information PCS et PICS » : <a href="https://www.tarn-et-garonne.gouv.fr/contenu/telechargement/29219/172440/file/Fiche%20d'information%20MIN%20PCS%20et%20PICS.pdf" target="_blank" rel="noopener">https://www.tarn-et-garonne.gouv.fr/contenu/telechargement/29219/172440/file/Fiche%20d'information%20MIN%20PCS%20et%20PICS.pdf</a></li>
+    <li>Préfecture de la Corrèze, « Réaliser le DICRIM et assurer la campagne d'affichage » : <a href="https://www.correze.gouv.fr/index.php/contenu/telechargement/26952/198294/file/Ce+qu%27il+faut+retenir.pdf" target="_blank" rel="noopener">https://www.correze.gouv.fr/index.php/contenu/telechargement/26952/198294/file/Ce+qu%27il+faut+retenir.pdf</a></li>
+    <li>CNIL, « Notifier une violation de données personnelles » : <a href="https://www.cnil.fr/fr/notifier-une-violation-de-donnees-personnelles" target="_blank" rel="noopener">https://www.cnil.fr/fr/notifier-une-violation-de-donnees-personnelles</a></li>
+    <li>CNIL, plaquette cybersécurité 2026 : <a href="https://www.cnil.fr/sites/default/files/2026-05/plaquette_cybersecurite_2026_0.pdf" target="_blank" rel="noopener">https://www.cnil.fr/sites/default/files/2026-05/plaquette_cybersecurite_2026_0.pdf</a></li>
+    <li>Direction générale du Trésor, FAQ sur l'obligation de dépôt de plainte en cas de cyberattaque (article L12-10-1 du code des assurances) : <a href="https://www.tresor.economie.gouv.fr/Institutionnel/Niveau2/Pages/39db1de3-1230-46a0-8e1b-d38a739e0885/files/9065d98f-099e-4eb4-9ba5-23b68cd50feb" target="_blank" rel="noopener">https://www.tresor.economie.gouv.fr/Institutionnel/Niveau2/Pages/39db1de3-1230-46a0-8e1b-d38a739e0885/files/9065d98f-099e-4eb4-9ba5-23b68cd50feb</a></li>
+    <li>Cybermalveillance.gouv.fr, « Que faire en cas de cyberattaque ? (élus et dirigeants de collectivités) » : <a href="https://www.cybermalveillance.gouv.fr/medias/2020/10/FicheA4_premiers-gestes-en-cas-cyberattaque.pdf" target="_blank" rel="noopener">https://www.cybermalveillance.gouv.fr/medias/2020/10/FicheA4_premiers-gestes-en-cas-cyberattaque.pdf</a></li>
+    <li>Cybermalveillance.gouv.fr, fiche réflexe « Rançongiciels » : <a href="https://www.cybermalveillance.gouv.fr/medias/2025/06/260204_FicheReflexe_Rancongiciels_Pro_SCREEN.pdf" target="_blank" rel="noopener">https://www.cybermalveillance.gouv.fr/medias/2025/06/260204_FicheReflexe_Rancongiciels_Pro_SCREEN.pdf</a></li>
+    <li>CERT-FR (ANSSI), contact : <a href="https://www.cert.ssi.gouv.fr/contact" target="_blank" rel="noopener">https://www.cert.ssi.gouv.fr/contact</a></li>
+    <li>Sénat, infographie « Que faire en cas de cyberattaque ? » : <a href="https://www.senat.fr/fileadmin/Fichiers/Images/delegation/entreprise/Infographies/2021/Infog_Cyberattaque_vdef-compresse.pdf" target="_blank" rel="noopener">https://www.senat.fr/fileadmin/Fichiers/Images/delegation/entreprise/Infographies/2021/Infog_Cyberattaque_vdef-compresse.pdf</a></li>
+    <li>Banque des Territoires, « Le projet de loi de modernisation de la sécurité civile modifie à nouveau les plans communaux et intercommunaux de sauvegarde » : <a href="https://www.banquedesterritoires.fr/le-projet-de-loi-de-modernisation-de-la-securite-civile-modifie-nouveau-les-plans" target="_blank" rel="noopener">https://www.banquedesterritoires.fr/le-projet-de-loi-de-modernisation-de-la-securite-civile-modifie-nouveau-les-plans</a></li>
+    <li>AMF, « Le gouvernement veut rendre obligatoire le plan communal de sauvegarde dans toutes les communes » : <a href="https://www.amf.asso.fr/documents-le-gouvernement-veut-rendre-obligatoire-plan-communal-sauvegarde-dans-toutes-les-communes/43319" target="_blank" rel="noopener">https://www.amf.asso.fr/documents-le-gouvernement-veut-rendre-obligatoire-plan-communal-sauvegarde-dans-toutes-les-communes/43319</a></li>
+    <li>Maire-info, « Dispositif FR-Alert : les maires pourront demander le lancement d'une alerte en cas de catastrophe » : <a href="https://maire-info.com/dispositif-fr-alert-les-maires-pourront-demander-le-lancement-d%27une-alerte-en-cas-de-catastrophe-article2-26828" target="_blank" rel="noopener">https://maire-info.com/dispositif-fr-alert-les-maires-pourront-demander-le-lancement-d%27une-alerte-en-cas-de-catastrophe-article2-26828</a></li>
+  </ol>
+
+  <details class="legal" id="mentions">
+    <summary>Mentions légales</summary>
+    <div class="legal-body">
+      <p><b>Éditeur et directeur de la publication :</b> Shams Guettaf, à titre non professionnel. Ses éléments d'identification personnelle ont été communiqués à l'hébergeur.</p>
+      <p><b>Hébergeur :</b> GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 877 448 4820. <a href="https://pages.github.com" target="_blank" rel="noopener">pages.github.com</a></p>
+      <p><b>Données personnelles :</b> cette page ne collecte aucune donnée, ne dépose aucun cookie et ne charge aucune ressource extérieure. Les réponses aux jeux et le contenu saisi dans les outils restent dans le navigateur. L'hébergeur indique que l'adresse IP des visiteurs d'un site GitHub Pages est enregistrée à des fins de sécurité (<a href="https://docs.github.com/fr/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">documentation GitHub Pages</a>).</p>
+      <p><b>Contenu :</b> document de sensibilisation, qui ne remplace ni les textes officiels, ni le plan communal de sauvegarde de votre commune, ni les consignes des autorités pendant une crise. Seuls les textes publiés sur Légifrance font foi. Les liens externes relèvent de la responsabilité de leurs éditeurs.</p>
+      <p class="legal-ref">Mentions établies conformément à l'article 1er-1 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique.</p>
+    </div>
+  </details>
+
+  <div class="bottom">
+    <span>Document mis à jour le 2 décembre 2026 à partir des textes en vigueur à cette date.</span>
+    <a href="#" style="color:inherit">Retour en haut</a>
+  </div>
+</div></footer>
+
+<button id="toTop" aria-label="Retour en haut"><svg class="ico" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+const CFG={"words":["qui parle","que dire","dans quel ordre","sans paniquer"],"orbit":[],"checkDone":"la cellule communication est opérationnelle.",
+"game":[
+{"s":"Pendant une crue qui touche cinq communes, la mairie publie ses propres consignes d'évacuation, différentes de celles de la préfecture.","v":0,"e":"Quand le préfet dirige les opérations, la commune s'aligne sur ses messages et les complète par l'information locale (CSI, art. L742-2 ; guide ORSEC G3)."},
+{"s":"Le premier message indique : « Ne venez pas chercher vos enfants à l'école, ils sont mis à l'abri par les enseignants. »","v":1,"e":"C'est l'une des consignes réflexes officielles en cas d'alerte (ministère de l'Intérieur)."},
+{"s":"Un adjoint publie sur son compte personnel un bilan de victimes que les pompiers n'ont pas confirmé.","v":0,"e":"Un chiffre ne se donne que confirmé par le directeur des opérations, et par le porte-parole désigné dans le PCS."},
+{"s":"Le maire demande au préfet de déclencher FR-Alert pour la zone inondée de sa commune.","v":1,"e":"Le maire, directeur des opérations de secours, peut solliciter le préfet, qui décide de l'envoi (ministère de l'Intérieur)."},
+{"s":"Après un rançongiciel, le service informatique réinstalle tous les postes avant que la commune ait porté plainte.","v":0,"e":"La plainte se dépose avant la réinstallation, pour préserver les preuves, et dans les 72 heures en cas d'assurance « cyber » (Cybermalveillance.gouv.fr)."},
+{"s":"Des données d'habitants ont été volées : la commune notifie la CNIL 48 heures après la découverte.","v":1,"e":"La notification doit intervenir dans les 72 heures quand la violation présente un risque pour les personnes (RGPD, art. 33)."},
+{"s":"Sans nouvelle information, la mairie ne publie rien pendant six heures.","v":0,"e":"Le silence laisse la place aux rumeurs. Un message daté avec l'heure du prochain point garde le lien avec la population."},
+{"s":"Le DICRIM de la commune est consultable gratuitement en mairie et publié sur le site internet.","v":1,"e":"Le maire le fait connaître par tout moyen, notamment électronique, et il est consultable sans frais en mairie (code de l'environnement, art. R125-11)."},
+{"s":"Lors d'un feu de forêt, le message conseille de fuir en voiture à travers la fumée.","v":0,"e":"La consigne officielle est de s'abriter dans un bâtiment en dur, la voiture n'étant pas un abri sûr (service-public.fr ; info.gouv.fr)."},
+{"s":"Le standard de la mairie reçoit le texte exact publié sur les réseaux sociaux pour répondre aux appels.","v":1,"e":"Un même texte sur tous les canaux évite les versions contradictoires (ministère de l'Intérieur, trame PCS)."}
+],
+"quiz":[
+{"q":"Qui dirige les opérations de secours dans la commune, dans le cas général ?","o":["Le maire","Le chef des sapeurs-pompiers","Le directeur général des services"],"a":0,"e":"Au titre de ses pouvoirs de police (CSI, art. L742-1)."},
+{"q":"Quand le préfet prend la direction des opérations, il doit :","o":["Demander l'accord des maires","En informer les maires concernés","Suspendre les maires"],"a":1,"e":"Il en informe les maires des communes concernées (CSI, art. L742-1)."},
+{"q":"Qui décide de l'envoi d'une alerte FR-Alert ?","o":["Le maire seul","Le préfet","L'opérateur téléphonique"],"a":1,"e":"Le maire peut le solliciter, mais la décision revient au préfet."},
+{"q":"Quel document le maire établit-il pour informer la population sur les risques majeurs ?","o":["Le DDRM","Le DICRIM","Le PPMS"],"a":1,"e":"Le DDRM est établi par le préfet, le PPMS par les établissements scolaires (code de l'environnement, art. R125-11)."},
+{"q":"Quand les sirènes sont-elles testées ?","o":["Le premier mercredi du mois","Chaque lundi","Une fois par an"],"a":0,"e":"Des tests de bon fonctionnement ont lieu chaque premier mercredi du mois (ministère de l'Intérieur)."},
+{"q":"Délai pour notifier la CNIL d'une violation de données à risque :","o":["24 heures","72 heures","1 mois"],"a":1,"e":"Dans les meilleurs délais et si possible 72 heures au plus tard (RGPD, art. 33)."},
+{"q":"Après un rançongiciel, on porte plainte :","o":["Après avoir tout réinstallé","Avant la réinstallation des équipements","Seulement si une rançon est payée"],"a":1,"e":"Pour préserver les preuves, et dans les 72 heures en cas d'assurance « cyber »."},
+{"q":"Un bon premier message contient toujours :","o":["Un bilan chiffré complet","Les consignes et l'heure du prochain point","Le nom du responsable de l'incident"],"a":1,"e":"Ce qui se passe, où, que faire, et quand viendra la prochaine information."}
+],"quizPerfect":"Sans faute. Votre cellule communication est prête."};
+
+function EXTRA(){
+  const lab={oui:'Oui',non:'Non',cond:'Sous conditions',info:'Repère'};
+  const out=(el,r)=>{el.className='who-out '+r[0];el.innerHTML='<span class="badge">'+(r[4]||lab[r[0]])+'</span><b>'+r[1]+'</b>'+r[2]+'<span class="ref">'+r[3]+'</span>'};
+
+  /* Outil 1 : qui a la main */
+  const me=document.getElementById('mainE'),mx=document.getElementById('mainX'),mo=document.getElementById('mainOut');
+  const MAIN={
+    phys:{
+      loc:['info','Le maire dirige et parle','Le maire est directeur des opérations de secours. Il s\'exprime, ou son porte-parole désigné dans le PCS. Les faits et les chiffres sont confirmés par le commandant des opérations de secours avant toute diffusion. La préfecture est tenue informée.','CSI, art. L742-1 ; CGCT, art. L1424-4','Maire DOS'],
+      large:['cond','Le préfet dirige, la commune relaie','Le préfet prend la direction des opérations et en informe les maires. La préfecture porte les messages officiels. La commune les relaie et ajoute l\'information de proximité : écoles, voirie, lieux d\'accueil, sans jamais publier de consigne différente.','CSI, art. L742-1 et L742-2 ; guide ORSEC G3','Préfet DOS']},
+    cyber:{
+      loc:['info','Le maire pilote la crise','Il n\'y a pas d\'opération de secours : le maire, chef de l\'administration et responsable des traitements de données, pilote la réponse et la communication. Coordination avec le prestataire informatique, l\'ANSSI (CERT-FR), la police ou la gendarmerie, la CNIL et l\'assureur.','Cybermalveillance.gouv.fr ; RGPD, art. 33','Mairie'],
+      large:['cond','Chaque responsable parle pour lui, ensemble','Si l\'attaque touche un prestataire ou un service mutualisé, chaque collectivité reste responsable de ses données et de sa communication. Les messages sont coordonnés avec les autres victimes et le prestataire, sans désigner de coupable.','Cybermalveillance.gouv.fr ; RGPD, art. 33','Coordination']}
+  };
+  const main=()=>out(mo,MAIN[me.value][mx.value]);me.onchange=mx.onchange=main;main();
+
+  /* Outil 2 : générateur de premier message */
+  const g=id=>document.getElementById(id);
+  const C={
+    inon:{t:'Inondation',s:'Montez à l\'étage. Coupez l\'électricité et le gaz. N\'allez pas à pied ou en voiture dans une zone inondée.',l:'Montez à l\'étage ou rejoignez un point haut. Coupez l\'électricité et le gaz si vous pouvez le faire sans risque. N\'allez ni à pied ni en voiture dans une zone inondée, et ne descendez pas dans les sous-sols. Évacuez uniquement sur ordre des autorités.'},
+    feu:{t:'Feu de forêt',s:'Restez dans un bâtiment en dur, pas dans une voiture. Fermez volets, portes et fenêtres.',l:'Abritez-vous dans un bâtiment en dur, pas dans une voiture qui pourrait brûler. Fermez volets, portes, fenêtres et aérations. Ne vous rendez pas sur place pour laisser le passage aux secours. Pour signaler un départ de feu : 18 ou 112.'},
+    tox:{t:'Accident industriel',s:'Rejoignez sans délai un bâtiment. Fermez portes et fenêtres, coupez la ventilation.',l:'Rejoignez sans délai un bâtiment. Fermez portes et fenêtres et coupez la ventilation. Restez à l\'abri jusqu\'à la fin de l\'alerte.'},
+    cyber:{t:'Incident informatique',s:'Certains services de la mairie sont indisponibles. La mairie ne vous demandera jamais vos coordonnées bancaires par message.',l:'Certains services en ligne et téléphoniques de la mairie sont indisponibles. Les accueils physiques restent ouverts aux horaires habituels, sauf annonce contraire. Méfiez-vous de tout message se présentant comme venant de la mairie et vous demandant des informations personnelles ou bancaires : ne répondez pas.'}
+  };
+  const REFLEX='N\'allez pas chercher vos enfants à l\'école, ils sont mis à l\'abri. Ne téléphonez qu\'en cas d\'urgence vitale. Tenez-vous informés par la radio et les comptes officiels.';
+  const now=new Date();g('gH').value=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  const next=h=>{if(!h)return'';const[a,b]=h.split(':').map(Number);const d=new Date(2000,0,1,a,b+60);return String(d.getHours()).padStart(2,'0')+' h '+String(d.getMinutes()).padStart(2,'0')};
+  const fh=h=>h?h.replace(':',' h '):'';
+  const gen=()=>{
+    const e=C[g('gE').value],c=g('gC').value,com=g('gCom').value.trim()||'[commune]',zone=g('gZone').value.trim()||'[zone concernée]',h=g('gH').value,plus=g('gPlus').value.trim();
+    const isCy=g('gE').value==='cyber';let t;
+    g('gZoneL').textContent=isCy?'Services touchés':'Zone concernée';g('gZone').placeholder=isCy?'Ex. site internet et standard téléphonique':'Ex. quartier des Bords de Marne';
+    if(c==='sms'){
+      t='MAIRIE DE '+com.toUpperCase()+' '+fh(h)+'. '+e.t.toUpperCase()+' : '+zone+'. '+e.s+(isCy?'':' N\'allez pas chercher vos enfants à l\'école.')+(plus?' '+plus+'.':'')+' Prochaine info : '+next(h)+'.';
+    }else if(c==='rs'){
+      t=e.t+' : '+zone+'\nMessage de la mairie de '+com+', '+fh(h)+'\n\n'+e.l+(isCy?'':'\n\n'+REFLEX)+(plus?'\n\nInformation pratique : '+plus+'.':'')+'\n\nProchain point d\'information à '+next(h)+' sur ce compte et sur le site de la commune.';
+    }else{
+      t=e.t.toUpperCase()+'\n'+zone+'\n\nMessage de la mairie de '+com+', publié à '+fh(h)+'.\n\nLa situation est suivie en lien avec les services de secours'+(isCy?' et nos prestataires informatiques':' et la préfecture')+'. Les informations ci-dessous seront mises à jour.\n\nCe que vous devez faire\n'+e.l+(isCy?'':'\n'+REFLEX)+(plus?'\n\nInformation pratique\n'+plus+'.':'')+'\n\nProchain point d\'information à '+next(h)+'.';
+    }
+    g('gOut').textContent=t;
+    g('gLen').textContent=t.length+' caractères'+(c==='sms'&&t.length>320?' : à raccourcir pour un SMS':'');
+  };
+  ['gE','gC','gCom','gZone','gH','gPlus'].forEach(id=>{g(id).addEventListener('input',gen);g(id).addEventListener('change',gen)});gen();
+  g('gCopy').addEventListener('click',async()=>{const b=g('gCopy');try{await navigator.clipboard.writeText(g('gOut').textContent);b.lastChild.textContent='Copié'}catch(e){b.lastChild.textContent='Copie impossible, sélectionnez le texte'}setTimeout(()=>{b.lastChild.textContent='Copier le message'},2000)});
+
+  /* Outil 3 : échéances cyber */
+  const ct=g('cyT'),co=g('cyOut');
+  const cy=()=>{if(!ct.value){co.className='who-out';co.innerHTML='<b>Saisissez la date et l\'heure de découverte</b>Le délai de 72 heures court à partir du moment où la commune a connaissance de l\'attaque.<span class="ref">Code des assurances, art. L12-10-1 ; RGPD, art. 33</span>';return}
+    const d=new Date(ct.value),e=new Date(d.getTime()+72*3600e3);
+    const f=x=>x.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+' à '+String(x.getHours()).padStart(2,'0')+' h '+String(x.getMinutes()).padStart(2,'0');
+    out(co,['cond','Échéance : '+f(e),'Avant cette heure : plainte déposée (condition de l\'indemnisation par une assurance « cyber ») et notification à la CNIL si des données personnelles ont pu être consultées, modifiées ou détruites. Une notification tardive reste possible, mais elle doit expliquer les motifs du retard.','Code des assurances, art. L12-10-1 ; RGPD, art. 33','72 heures'])};
+  ct.onchange=ct.oninput=cy;cy();
+}
+
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Titre tapé à la machine
+const words=CFG.words;
+let wi=0,ci=0,del=false;const typed=$('#typed');
+(function type(){const w=words[wi];typed.textContent=w.slice(0,ci);
+  if(!del&&ci<w.length){ci++;setTimeout(type,70)}
+  else if(!del){del=true;setTimeout(type,1800)}
+  else if(ci>0){ci--;setTimeout(type,35)}
+  else{del=false;wi=(wi+1)%words.length;setTimeout(type,300)}})();
+
+// Pluie de bits
+const bits=$('#bits');
+for(let i=0;i<34;i++){const s=document.createElement('span');s.className='bit';
+  s.textContent=Math.random()>.5?'1':'0';s.style.left=Math.random()*100+'%';
+  s.style.fontSize=(10+Math.random()*18)+'px';s.style.animationDuration=(6+Math.random()*10)+'s';
+  s.style.animationDelay=(-Math.random()*12)+'s';bits.appendChild(s)}
+
+// Satellites de l'orbite, placés en cercle
+(function(){const ring=$('.ring');if(!ring)return;ring.innerHTML='';
+  CFG.orbit.forEach((t,i)=>{
+    const a=i*Math.PI/2-Math.PI/2,r=44;const d=document.createElement('div');d.className='sat';
+    d.style.left=(50+r*Math.cos(a))+'%';d.style.top=(50+r*Math.sin(a))+'%';
+    d.innerHTML='<span>'+t+'</span>';ring.appendChild(d)})})();
+
+// Défilement : barre, menu actif, bouton haut, parcours
+const bar=$('#progress'),toTop=$('#toTop'),navLinks=$$('nav a');
+const secs=navLinks.map(a=>document.querySelector(a.getAttribute('href')));
+function onScroll(){const h=document.documentElement;
+  bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  toTop.classList.toggle('show',h.scrollTop>600);
+  let cur=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)cur=i});
+  navLinks.forEach((a,i)=>a.classList.toggle('active',i===cur));
+  if(!$('#path'))return;const p=$('#path').getBoundingClientRect(),vh=innerHeight;
+  const ratio=Math.min(1,Math.max(0,(vh*.6-p.top)/p.height));
+  $('#pathFill').style.height=(ratio*100)+'%';
+  $$('#path .step').forEach(st=>st.classList.toggle('lit',st.getBoundingClientRect().top<vh*.6))}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+toTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+$$('a[href="#mentions"]').forEach(a=>a.addEventListener('click',()=>$('#mentions').open=true));
+
+// Apparition au défilement, compteurs, barres
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+  e.target.classList.add('on');
+  e.target.querySelectorAll('.counter').forEach(countUp);
+  e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');
+  io.unobserve(e.target)}),{threshold:.15});
+$$('.reveal').forEach(el=>io.observe(el));
+function countUp(el){if(el.dataset.done)return;el.dataset.done=1;const to=+el.dataset.to;let n=0;
+  const t=setInterval(()=>{n++;el.textContent=n;if(n>=to)clearInterval(t)},60)}
+
+// Inclinaison 3D au survol
+if(!reduce)$$('.tilt').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`perspective(700px) rotateX(${-y*8}deg) rotateY(${x*8}deg) translateY(-4px)`});
+  c.addEventListener('mouseleave',()=>c.style.transform='')});
+
+// Effet d'onde sur les boutons
+document.addEventListener('click',e=>{const b=e.target.closest('.btn');if(!b)return;
+  const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='ripple';
+  const d=Math.max(r.width,r.height);s.style.width=s.style.height=d+'px';
+  s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';
+  b.appendChild(s);setTimeout(()=>s.remove(),650)});
+
+// Détecteur, cartes, accordéon
+$$('.chip').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('open')));
+$$('.flip').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('turned')));
+$$('.right button').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
+
+
+// Accessibilité clavier et lecteurs d'écran
+function activable(el,role,onAct){el.setAttribute('tabindex','0');el.setAttribute('role',role);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onAct()}})}
+$$('.chip').forEach(c=>{const ans=c.querySelector('.ans');ans.id=ans.id||('ans'+Math.random().toString(36).slice(2));
+  c.setAttribute('aria-expanded','false');c.setAttribute('aria-controls',ans.id);
+  activable(c,'button',()=>c.click());
+  new MutationObserver(()=>c.setAttribute('aria-expanded',c.classList.contains('open'))).observe(c,{attributes:true,attributeFilter:['class']})});
+$$('.flip').forEach(f=>{const fr=f.querySelector('.front'),bk=f.querySelector('.back');
+  f.setAttribute('aria-label',fr.querySelector('h3').textContent+' : retourner la carte');
+  const sync=()=>{const t=f.classList.contains('turned');f.setAttribute('aria-pressed',t);fr.setAttribute('aria-hidden',t);bk.setAttribute('aria-hidden',!t);bk.setAttribute('aria-live','polite')};
+  activable(f,'button',()=>f.click());sync();
+  new MutationObserver(sync).observe(f,{attributes:true,attributeFilter:['class']})});
+$$('#check .item').forEach(i=>{i.setAttribute('aria-checked','false');
+  i.setAttribute('aria-label',i.querySelector('h3').textContent);
+  activable(i,'checkbox',()=>i.click());
+  new MutationObserver(()=>i.setAttribute('aria-checked',i.classList.contains('done'))).observe(i,{attributes:true,attributeFilter:['class']})});
+$$('.right button').forEach(b=>{const body=b.nextElementSibling;body.id='r'+Math.random().toString(36).slice(2);
+  b.setAttribute('aria-controls',body.id);b.setAttribute('aria-expanded','false');
+  b.querySelector('.plus').setAttribute('aria-hidden','true');
+  b.addEventListener('click',()=>b.setAttribute('aria-expanded',b.parentElement.classList.contains('open')))});
+$$('.ring,.orbit-zone').forEach(e=>e.setAttribute('aria-hidden','true'));
+
+// Check-list
+const items=$$('#check .item');
+items.forEach(i=>i.addEventListener('click',()=>{i.classList.toggle('done');
+  const p=Math.round(items.filter(x=>x.classList.contains('done')).length/items.length*100);
+  $('#meterBar').style.width=p+'%';
+  $('#meterLabel').textContent=p+' % de la check-list cochée'+(p===100?' : '+CFG.checkDone:'')}));
+
+// Jeu peut / ne peut pas
+const G=CFG.game||[];
+let gi=0,gs=0;
+function gRender(){const it=G[gi];$('#gCount').textContent=`Affirmation ${gi+1} sur ${G.length}`;
+  const st=$('#gStmt');st.classList.add('out');
+  setTimeout(()=>{st.textContent=it.s;st.classList.remove('out')},200);
+  $$('.gbtn').forEach(b=>b.disabled=false);$('#gFeed').className='gfeed';$('#gNext').style.display='none'}
+if(G.length){$$('.gbtn').forEach(b=>b.addEventListener('click',()=>{const it=G[gi],ok=(+b.dataset.v===it.v);
+  if(ok)gs++;$('#gScore').textContent='Bonnes réponses : '+gs;
+  $$('.gbtn').forEach(x=>x.disabled=true);
+  const f=$('#gFeed');f.innerHTML=(ok?'<b>Bien vu.</b> ':'<b>Raté.</b> ')+it.e;f.className='gfeed show';
+  const d=document.createElement('div');d.textContent=it.s;$(it.v?'#pileCan':'#pileCannot').appendChild(d);
+  const n=$('#gNext');n.style.display='inline-flex';setTimeout(()=>n.focus(),50);
+  if(gi===G.length-1){n.textContent='Rejouer';n.onclick=()=>{gi=0;gs=0;$('#gScore').textContent='Bonnes réponses : 0';$('#pileCan').innerHTML='';$('#pileCannot').innerHTML='';n.textContent='Suivante';gRender()}}
+  else n.onclick=()=>{gi++;gRender();setTimeout(()=>$('.gbtn.can').focus(),250)}}));
+gRender();}
+
+// Quiz final
+const Q=CFG.quiz;
+let qi=0,score=0;const box=$('#quizBox');
+function confetti(){const c=['#e4572e','#f3a712','#1b998b','#14213d'];
+  for(let i=0;i<60;i++){const s=document.createElement('span');s.className='confetti';
+    s.style.left=Math.random()*100+'%';s.style.background=c[i%4];s.style.animationDelay=Math.random()*.6+'s';
+    box.appendChild(s);setTimeout(()=>s.remove(),3400)}}
+function render(){
+  if(qi>=Q.length){box.innerHTML=`<div class="score"><div class="big">${score}/${Q.length}</div><p>${score===Q.length?CFG.quizPerfect:score>=Q.length-2?"Très bien, les bases sont solides.":"Un petit tour dans les chapitres et ce sera parfait."}</p><button class="btn" id="replay">Rejouer</button></div>`;
+    $('#replay').onclick=()=>{qi=0;score=0;render()};if(score>=Q.length-2&&!reduce)confetti();return}
+  const it=Q[qi];
+  box.innerHTML=`<div class="q-head"><span>Question ${qi+1} sur ${Q.length}</span><span>Score : ${score}</span></div><div class="q-bar"><i style="width:${qi/Q.length*100}%"></i></div><div class="q-text">${it.q}</div><div class="opts">${it.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div><div class="explain"></div><button class="btn" style="display:none">Question suivante</button>`;
+  box.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    const i=+b.dataset.i;box.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    box.querySelectorAll('.opt')[it.a].classList.add('good');
+    if(i===it.a)score++;else b.classList.add('bad');
+    const ex=box.querySelector('.explain');ex.className='explain show';ex.innerHTML=(i===it.a?'<b>Exact.</b> ':'<b>Pas tout à fait.</b> ')+it.e;
+    const n=box.querySelector('.btn');n.style.display='inline-flex';n.onclick=()=>{qi++;render();const f=box.querySelector('.opt');if(f)f.focus()};n.focus()}))}
+render();
+
+if(window.EXTRA)EXTRA();
+
+</script>
+</body>
+</html>
